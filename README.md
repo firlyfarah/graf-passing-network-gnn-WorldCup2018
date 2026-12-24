@@ -14,7 +14,7 @@ Dataset mencakup delapan pertandingan:
 - 1 pertandingan perebutan tempat ketiga.
 - 1 pertandingan final.
 
-Metadata pertandingan dan event diambil dari [StatsBomb Dataset Kaggle]([https://github.com/statsbomb/open-data](https://www.kaggle.com/datasets/ekrembayar/statsbomb-football-event-data)). Notebook memilih pertandingan berdasarkan metadata babak, lalu mengunduh file event yang belum tersedia.
+Metadata pertandingan dan event diambil dari [StatsBomb Dataset Kaggle]([https://www.kaggle.com/datasets/ekrembayar/statsbomb-football-event-data]). Notebook memilih pertandingan berdasarkan metadata babak, lalu mengunduh file event yang belum tersedia.
 
 Satu graf mewakili satu tim dalam satu pertandingan. Karena setiap pertandingan melibatkan dua tim, keseluruhan data menghasilkan 16 graf.
 
