@@ -2,21 +2,21 @@
 
 ## 1. Deskripsi Proyek
 
-Proyek ini membangun jaringan passing sepak bola (*passing network*) dan memprediksi keberadaan hubungan umpan antarpemain menggunakan Directed GraphSAGE. Data yang digunakan berasal dari StatsBomb Open Data pada delapan pertandingan fase gugur Piala Dunia 2018.
+Proyek ini membangun jaringan passing sepak bola (*passing network*) dan memprediksi keberadaan hubungan umpan antarpemain menggunakan Directed GraphSAGE. Data yang digunakan berasal dari dataset StatsBomb Football Event Data yang diakses melalui Kaggle, dengan cakupan pertandingan Piala Dunia 2018 dari babak perempat final hingga final.
 
 Prediksi berfokus pada kemungkinan adanya hubungan passing berhasil dari pemain pengirim ke pemain penerima. Model ini merupakan *static link prediction*, bukan prediksi urutan umpan berikutnya secara real-time.
 
 ## 2. Dataset
 
-Dataset mencakup delapan pertandingan:
-- 4 pertandingan perempat final.
-- 2 pertandingan semifinal.
-- 1 pertandingan perebutan tempat ketiga.
+Sumber dataset: [StatsBomb Football Event Data – Kaggle](https://www.kaggle.com/datasets/ekrembayar/statsbomb-football-event-data), yang disediakan oleh Ekrem Bayar. Dataset berisi catatan event pertandingan sepak bola dari StatsBomb.
+
+Penelitian ini tidak menggunakan seluruh pertandingan yang tersedia. Data dibatasi pada delapan pertandingan fase gugur Piala Dunia 2018, mulai dari babak perempat final hingga final, dengan rincian:
+- 4 pertandingan perempat final (*quarter-finals*).
+- 2 pertandingan semifinal (*semi-finals*).
+- 1 pertandingan perebutan tempat ketiga (*third-place match*).
 - 1 pertandingan final.
 
-Metadata pertandingan dan event diambil dari [StatsBomb Dataset Kaggle](https://www.kaggle.com/datasets/ekrembayar/statsbomb-football-event-data). Notebook memilih pertandingan berdasarkan metadata babak, lalu mengunduh file event yang belum tersedia.
-
-Satu graf mewakili satu tim dalam satu pertandingan. Karena setiap pertandingan melibatkan dua tim, keseluruhan data menghasilkan 16 graf.
+Event passing dari delapan pertandingan tersebut digunakan untuk membentuk jaringan passing. Satu graf mewakili satu tim dalam satu pertandingan. Karena setiap pertandingan melibatkan dua tim, keseluruhan data menghasilkan 16 graf.
 
 ## 3. Teknologi
 
@@ -180,7 +180,7 @@ Seluruh hasil disimpan pada folder `PROYEK_GNN_PASSING_NETWORK_REVISI/hasil`, ke
 
 ## 7. Referensi
 
-- StatsBomb. [StatsBomb Open Data](https://github.com/statsbomb/open-data).
+- Bayar, E. [StatsBomb Football Event Data](https://www.kaggle.com/datasets/ekrembayar/statsbomb-football-event-data). Kaggle.
 - Hamilton, W. L., Ying, R., & Leskovec, J. (2017). [Inductive Representation Learning on Large Graphs](https://arxiv.org/abs/1706.02216). NeurIPS.
 - Zhu, J., et al. (2024). [Pitfalls in Link Prediction with Graph Neural Networks: Understanding the Impact of Target-link Inclusion & Better Practices](https://doi.org/10.1145/3616855.3635786). WSDM.
 - Li, J., et al. (2023). [Evaluating Graph Neural Networks for Link Prediction: Current Pitfalls and New Benchmarking](https://doi.org/10.52202/075280-0169). NeurIPS Datasets and Benchmarks.
