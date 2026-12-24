@@ -4,7 +4,7 @@
 
 Proyek ini membangun jaringan passing sepak bola (*passing network*) dan memprediksi keberadaan hubungan umpan antarpemain menggunakan Directed GraphSAGE. Data yang digunakan berasal dari dataset StatsBomb Football Event Data yang diakses melalui Kaggle, dengan cakupan pertandingan Piala Dunia 2018 dari babak perempat final hingga final.
 
-Prediksi berfokus pada kemungkinan adanya hubungan passing berhasil dari pemain pengirim ke pemain penerima. Model ini merupakan *static link prediction*, bukan prediksi urutan umpan berikutnya secara real-time.
+Prediksi berfokus pada kemungkinan adanya hubungan passing berhasil dari pemain pengirim ke pemain penerima. Model ini merupakan *static link prediction*.
 
 ## 2. Dataset
 
