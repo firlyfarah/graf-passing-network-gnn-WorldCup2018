@@ -215,33 +215,9 @@ Visualisasi hasil prediksi menampilkan seluruh pasangan kandidat pada data test.
 
 Model ini melakukan *static link prediction*: memperkirakan keberadaan hubungan passing berhasil berdasarkan sebagian struktur jaringan yang tersedia. Model tidak memprediksi siapa pemain yang akan menerima bola pada urutan waktu berikutnya dan tidak memperkirakan jumlah passing atau bobot edge.
 
-Hasil test perlu ditafsirkan secara hati-hati karena data testing hanya berasal dari satu pertandingan, yaitu final, yang menghasilkan dua graf tim. Pemisahan dilakukan berdasarkan pertandingan, tetapi identitas tim dapat muncul pada split berbeda. Oleh karena itu, hasil ini belum cukup untuk menyimpulkan kemampuan generalisasi pada pertandingan atau tim yang sepenuhnya baru.
+Hasil test dari data testing hanya berasal dari satu pertandingan, yaitu final, yang menghasilkan dua graf tim. Pemisahan dilakukan berdasarkan pertandingan, tetapi identitas tim dapat muncul pada split berbeda. Oleh karena itu, hasil ini belum cukup untuk menyimpulkan kemampuan generalisasi pada pertandingan atau tim yang sepenuhnya baru.
 
-## 7. File Hasil
-
-Seluruh hasil disimpan pada folder `PROYEK_GNN_PASSING_NETWORK_REVISI/hasil`, kecuali file model yang disimpan di folder `model`.
-
-| File | Isi |
-|---|---|
-| `event_passing.csv` | Data event passing hasil ekstraksi. |
-| `passing_graphs.pkl` | Objek graf passing network. |
-| `graph_summary.csv` | Ringkasan setiap graf. |
-| `node_features_descriptive.csv` | Informasi deskriptif node. |
-| `edge_features_descriptive.csv` | Informasi deskriptif edge. |
-| `ena_density_sparsity.csv` | Density dan sparsity graf. |
-| `ena_graph_quality_checks.csv` | Hasil pemeriksaan kualitas graf. |
-| `ena_class_0_1_summary.csv` | Jumlah kandidat kelas 0 dan 1. |
-| `ena_class_0_1_player_pairs.csv` | Nama dan ID pasangan pemain pada kelas 0 dan 1. |
-| `training_history.csv` | Riwayat training dan validation. |
-| `test_link_predictions.csv` | Label aktual, probabilitas, dan keputusan prediksi test. |
-| `test_metrics.csv` | Metrik evaluasi data test. |
-| `model_baseline_comparison.csv` | Perbandingan GraphSAGE dan Logistic Regression. |
-| `experiment_summary.json` | Ringkasan konfigurasi dan hasil eksperimen. |
-| `TOPOLOGI_PASSING_NETWORK_*.png` | Visualisasi topologi passing network. |
-| `LINK_PREDICTION_RESULTS_*.png` | Visualisasi seluruh hasil prediksi pada data test. |
-| `directed_graphsage_link_prediction.pt` | Bobot model terbaik dan parameter scaler. |
-
-## 8. Referensi
+## 7. Referensi
 
 - Bayar, E. [StatsBomb Football Event Data](https://www.kaggle.com/datasets/ekrembayar/statsbomb-football-event-data). Kaggle.
 - Hamilton, W. L., Ying, R., & Leskovec, J. (2017). [Inductive Representation Learning on Large Graphs](https://arxiv.org/abs/1706.02216). NeurIPS.
