@@ -64,7 +64,7 @@ Passing berhasil disimpan dalam `successful_passes`, kemudian dibentuk menjadi g
 
 Hasil pembentukan graf disimpan pada `graphs`. Ringkasan graf dan informasi node serta edge disimpan pada `graph_summary_df`, `node_features_df`, dan `edge_features_df`.
 
-### 5.5 EDA dan ENA
+### 5.5 ENA (Exploratory Network Analysis)
 
 Analisis dilakukan untuk memahami ukuran, kepadatan, kualitas, dan pola hubungan pada graf.
 
@@ -146,15 +146,78 @@ Visualisasi hasil prediksi menggunakan dua graf pada pertandingan final sebagai 
 
 Sebagai pembanding, notebook menggunakan Logistic Regression dengan fitur one-hot posisi pemain pengirim dan penerima. Hasil GraphSAGE dan baseline dibandingkan menggunakan ROC-AUC dan Average Precision pada validation dan testing.
 
-## 5. Interpretasi Hasil
+## 5. Hasil Eksperimen
 
-Probabilitas yang lebih tinggi menunjukkan bahwa model memperkirakan pasangan pemain memiliki hubungan passing berhasil. Setelah dibandingkan dengan threshold dari validation, model memberikan keputusan YA atau TIDAK.
+### 5.1 Proses training
 
-Hasil ini menunjukkan kemampuan model dalam mengenali atau merekonstruksi hubungan passing yang disembunyikan berdasarkan sebagian jaringan yang tersedia. Hasil tersebut tidak menunjukkan siapa pemain yang akan menerima bola pada urutan waktu berikutnya dan tidak memprediksi jumlah passing atau bobot edge.
+Model dilatih menggunakan Adam dengan learning rate 0,001 dan maksimum 200 epoch. Pemilihan model terbaik didasarkan pada Average Precision (AP) validation. Training menggunakan early stopping dengan patience 20.
 
-Hasil test perlu ditafsirkan secara hati-hati karena data testing hanya berasal dari satu pertandingan, yaitu final. Pemisahan dilakukan berdasarkan pertandingan, tetapi identitas tim dapat muncul pada split yang berbeda. Oleh karena itu, hasil tidak dapat langsung dianggap membuktikan kemampuan generalisasi terhadap tim yang sepenuhnya baru.
+Ringkasan log training:
 
-## 6. File Hasil
+| Epoch | Loss | Validation AP | Validation ROC-AUC |
+|---:|---:|---:|---:|
+| 1 | 0,9824 | 0,5843 | 0,6930 |
+| 10 | 0,7265 | 0,6905 | 0,7502 |
+| 20 | 0,6726 | 0,6722 | 0,7535 |
+
+Model berhenti lebih awal pada epoch 27. Checkpoint terbaik diperoleh pada epoch 7 dengan validation AP sebesar **0,700518**.
+
+### 5.2 Evaluasi pada data test
+
+Model terbaik kemudian dievaluasi pada data test yang berasal dari pertandingan final. Hasil evaluasinya sebagai berikut:
+
+| Metrik | Hasil test |
+|---|---:|
+| Accuracy | 0,767327 |
+| Precision | 0,612245 |
+| Recall | 0,517241 |
+| F1-score | 0,560748 |
+| ROC-AUC | 0,794540 |
+| Average Precision | 0,666488 |
+
+Classification report:
+
+| Kelas | Keterangan | Precision | Recall | F1-score | Support |
+|---:|---|---:|---:|---:|---:|
+| 0 | Tidak ada edge | 0,82 | 0,87 | 0,84 | 144 |
+| 1 | Ada edge | 0,61 | 0,52 | 0,56 | 58 |
+| | Accuracy | | | 0,77 | 202 |
+| | Macro average | 0,71 | 0,69 | 0,70 | 202 |
+| | Weighted average | 0,76 | 0,77 | 0,76 | 202 |
+
+Confusion matrix dengan urutan label kelas 0 lalu kelas 1:
+
+| Aktual \ Prediksi | Kelas 0 | Kelas 1 |
+|---|---:|---:|
+| Kelas 0 | 125 | 19 |
+| Kelas 1 | 28 | 30 |
+
+### 5.3 Perbandingan dengan baseline
+
+Directed GraphSAGE dibandingkan dengan Logistic Regression yang menggunakan fitur pasangan posisi pemain (*position pair*).
+
+| Model | Validation ROC-AUC | Validation AP | Test ROC-AUC | Test AP |
+|---|---:|---:|---:|---:|
+| Directed GraphSAGE | 0,755194 | 0,700518 | 0,794540 | 0,666488 |
+| Logistic Regression (position pair) | 0,585027 | 0,436846 | 0,473120 | 0,264359 |
+
+Directed GraphSAGE memperoleh ROC-AUC dan Average Precision yang lebih tinggi dibandingkan baseline pada validation maupun test. Perbandingan ini menunjukkan bahwa pada eksperimen ini, penggunaan informasi struktur graf dan fitur pemain membantu model membedakan pasangan yang memiliki dan tidak memiliki hubungan passing lebih baik daripada baseline berbasis posisi pasangan.
+
+## 6. Interpretasi Hasil
+
+Pada data test, model memperoleh accuracy 0,7673 dan ROC-AUC 0,7945. Nilai ROC-AUC menunjukkan bahwa model cukup mampu membedakan pasangan yang memiliki edge dan pasangan yang tidak memiliki edge berdasarkan skor prediksinya. Average Precision sebesar 0,6665 juga menunjukkan kemampuan model dalam mengurutkan kandidat edge positif di atas kandidat negatif.
+
+Pada kelas 0 (tidak ada edge), model memperoleh precision 0,82 dan recall 0,87. Ini menunjukkan bahwa model relatif baik dalam mengenali pasangan yang tidak memiliki successful pass pada graf lengkap. Pada kelas 1 (ada edge), precision sebesar 0,61 dan recall sebesar 0,52. Dari 58 pasangan positif pada data test, model berhasil mengenali 30 pasangan dan belum berhasil mengenali 28 pasangan lainnya. Dengan demikian, kemampuan mendeteksi hubungan passing positif masih perlu ditingkatkan.
+
+Hasil perbandingan menunjukkan Directed GraphSAGE lebih baik daripada Logistic Regression berbasis posisi pasangan pada kedua split evaluasi. Hal ini mendukung penggunaan informasi arah dan struktur hubungan dalam passing network untuk tugas link prediction pada dataset yang diuji. Hasil tersebut tidak berarti semua hubungan passing dapat diprediksi dengan tepat.
+
+Visualisasi hasil prediksi menampilkan seluruh pasangan kandidat pada data test. Garis hijau-toska menunjukkan pasangan yang diprediksi **YA** (kelas 1), sedangkan garis merah putus-putus menunjukkan pasangan yang diprediksi **TIDAK** (kelas 0). Visualisasi ini memperlihatkan keputusan model pada pasangan pemain, bukan urutan umpan berikutnya selama pertandingan.
+
+Model ini melakukan *static link prediction*: memperkirakan keberadaan hubungan passing berhasil berdasarkan sebagian struktur jaringan yang tersedia. Model tidak memprediksi siapa pemain yang akan menerima bola pada urutan waktu berikutnya dan tidak memperkirakan jumlah passing atau bobot edge.
+
+Hasil test perlu ditafsirkan secara hati-hati karena data testing hanya berasal dari satu pertandingan, yaitu final, yang menghasilkan dua graf tim. Pemisahan dilakukan berdasarkan pertandingan, tetapi identitas tim dapat muncul pada split berbeda. Oleh karena itu, hasil ini belum cukup untuk menyimpulkan kemampuan generalisasi pada pertandingan atau tim yang sepenuhnya baru.
+
+## 7. File Hasil
 
 Seluruh hasil disimpan pada folder `PROYEK_GNN_PASSING_NETWORK_REVISI/hasil`, kecuali file model yang disimpan di folder `model`.
 
@@ -178,7 +241,7 @@ Seluruh hasil disimpan pada folder `PROYEK_GNN_PASSING_NETWORK_REVISI/hasil`, ke
 | `LINK_PREDICTION_RESULTS_*.png` | Visualisasi seluruh hasil prediksi pada data test. |
 | `directed_graphsage_link_prediction.pt` | Bobot model terbaik dan parameter scaler. |
 
-## 7. Referensi
+## 8. Referensi
 
 - Bayar, E. [StatsBomb Football Event Data](https://www.kaggle.com/datasets/ekrembayar/statsbomb-football-event-data). Kaggle.
 - Hamilton, W. L., Ying, R., & Leskovec, J. (2017). [Inductive Representation Learning on Large Graphs](https://arxiv.org/abs/1706.02216). NeurIPS.
